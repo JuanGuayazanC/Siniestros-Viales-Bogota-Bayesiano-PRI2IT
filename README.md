@@ -1,6 +1,6 @@
 # Proyecto Integrador 2 — Letalidad vial por localidad en Bogotá (Estadística Bayesiana)
 
-**Autor:** Juan Sebastián Guayazán Clavijo (proyecto en equipo)
+**Equipo:** María Paula Bonilla Martínez y Juan Sebastián Guayazán Clavijo
 **Curso:** Estadística Bayesiana, Proyecto Integrador 2, ECI Julio Garavito, 2026-2
 
 Proyecto Integrador 2 - Estadística Bayesiana (ECI Julio Garavito, 2026-2).
