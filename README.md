@@ -1,4 +1,7 @@
-# Letalidad vial por localidad en Bogotá: estimación bayesiana de la probabilidad de siniestro con muertos (2015–2020)
+# Proyecto Integrador 2 — Letalidad vial por localidad en Bogotá (Estadística Bayesiana)
+
+**Autor:** Juan Sebastián Guayazán Clavijo (proyecto en equipo)
+**Curso:** Estadística Bayesiana, Proyecto Integrador 2, ECI Julio Garavito, 2026-2
 
 Proyecto Integrador 2 - Estadística Bayesiana (ECI Julio Garavito, 2026-2).
 Modelos Beta-Binomial y Gamma-Poisson, con pruebas de bondad de ajuste, verificación en JAGS y modelo jerárquico.
