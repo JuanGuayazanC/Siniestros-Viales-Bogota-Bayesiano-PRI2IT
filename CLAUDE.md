@@ -58,10 +58,10 @@ Regla: se interviene si P(p > k·p₀ | datos) > c₁/(c₁+c₂), umbrales 0,33
 ## 3. Archivos clave
 
 - `Analisis PRI2IT Siniestros Viales.Rmd`: informe principal, reproducible. Incluye objetivos (un general, "Estimar…", y seis específicos), hipótesis cuantificadas, fuente de la prior, bibliografía, depuración, EDA, supuestos (rachas, homogeneidad, bondad de ajuste, sobredispersión), Beta–Binomial por localidad (factor de Bayes, ROPE), contrastes, cuarentena, sensibilidad a la prior, validación predictiva, Gamma–Poisson, HPD, cinco funciones de pérdida, decisión de intervención (9 escenarios), JAGS (trazas, autocorrelación, Geweke, Heidelberger–Welch, predictiva posterior), extensión jerárquica, y resumen de supuestos y limitaciones.
-- `scripts/00_importar.R` (importa y guarda `.rds`), `01_eda.R`, `02_eda_completo.R`, `03_beta_binomial_usme.R`, `04_figuras_presentacion.R` (figuras con fondo transparente para Canva). Salidas en `outputs/figures` y `outputs/tables`.
+- `scripts/00_importar.R` (importa y guarda `.rds`), `01_eda.R`, `02_eda_completo.R`, `04_figuras_presentacion.R` (figuras con fondo transparente para Canva). Salidas en `outputs/figures` y `outputs/tables`.
 - `docs/informe_siniestros_viales.html`: informe renderizado; **fecha del 21-oct, está desactualizado** y hay que volver a renderizarlo.
 - `FORMATO PROYECTO - Copia.docx`: formato oficial del documento (introducción, planteamiento y pregunta, hipótesis, justificación, objetivos, metodología, marco referencial, resultados, conclusiones, bibliografía con mínimo 5 referencias).
-- `README.md`: resumen y hallazgos. `borrador_usme_JS.Rmd`: borrador anterior (solo referencia).
+- `README.md`: resumen y hallazgos. `archivo/`: borrador anterior y análisis piloto (solo referencia).
 - `docs/CONTEXTO_CURSO.md`, `docs/RETROALIMENTACION_SIMULACRO.md`: contexto del curso y del simulacro.
 
 **Requisitos:** R con `readxl`, `dplyr`, `tidyr`, `ggplot2`, `rjags`, `coda` y **JAGS 4.3.2** instalado en el sistema (en la máquina del usuario: `C:\Program Files\JAGS\JAGS-4.3.2`; R 4.4.3 en `C:\Program Files\R`). Windows 11.

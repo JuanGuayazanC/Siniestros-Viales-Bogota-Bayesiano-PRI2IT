@@ -102,7 +102,7 @@ shiny::runApp("app")
 > `docs/informe_siniestros_viales.html` es un render anterior y está **desactualizado** respecto al Rmd actual. Vuelve a tejer el Rmd antes de usarlo como informe final.
 
 > [!CAUTION]
-> `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*` conservan un análisis piloto (prior Bogotá 2015–2019 y Usme 2020). **No son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
+> `archivo/03_beta_binomial_usme.R` y las salidas en `archivo/salidas_piloto/` conservan un análisis piloto (prior Bogotá 2015–2019 y Usme 2020). **No son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
 
 ---
 
@@ -131,10 +131,9 @@ El proyecto no tiene pruebas unitarias. La validación es estadística y está d
  ┃ ┣ 📜 00_importar.R                      # Importación y limpieza
  ┃ ┣ 📜 01_eda.R                           # EDA inicial
  ┃ ┣ 📜 02_eda_completo.R                  # EDA completo
- ┃ ┣ 📜 03_beta_binomial_usme.R            # Análisis piloto (no es el final)
  ┃ ┗ 📜 04_figuras_presentacion.R          # Figuras de la presentación
  ┣ 📜 Analisis PRI2IT Siniestros Viales.Rmd # Informe principal
- ┣ 📜 borrador_usme_JS.Rmd                 # Borrador previo centrado en Usme
+ ┣ 📜 archivo/                             # Borrador previo y análisis piloto (no es el final)
  ┣ 📜 README.md
  ┗ 📜 .gitignore
 ```
