@@ -31,7 +31,7 @@ options(OutDec = ",")   # coma decimal en todo el informe
 2. **Comparar** la letalidad de cada localidad con la del resto de Bogotá mediante contrastes bayesianos, e identificar cuáles quedan por encima, por debajo o compatibles con la ciudad, con **Usme**, la de mayor probabilidad observada, como caso central.
 3. **Analizar** si la letalidad aumentó durante la cuarentena de 2020 frente al periodo normal, y **evaluar** si un modelo ajustado con 2018–2019 predice cada periodo.
 4. **Analizar** qué tanto dependen las conclusiones de la prior elegida (histórica, Jeffreys, uniforme y escéptica).
-5. **Estimar**, con funciones de pérdida explícitas, qué localidades conviene intervenir primero y qué tan robusta es esa decisión.
+5. **Estimar** la letalidad por localidad con intervalos de credibilidad y **comparar** cada localidad con la ciudad; con funciones de pérdida explícitas, medir qué tan robusta es la ordenación por letalidad y cuántos siniestros con muertos se esperan en cada localidad.
 6. **Contrastar** los resultados analíticos con simulación MCMC en JAGS y **extenderlos** a un modelo jerárquico que corrija haber elegido la localidad más extrema.
 
 La verificación de que los siniestros con muertos siguen una distribución Binomial (y los conteos diarios una Poisson) mediante pruebas de bondad de ajuste no es un objetivo sino una **condición de validez** del modelo: se hace en la sección de supuestos y su conclusión se reporta en las conclusiones.
@@ -540,13 +540,13 @@ habían visto". Pesa como a + b siniestros. Con muchos datos se diluye; con poco
 
 - **Uniforme** y **Jeffreys**: dos formas estándar de decir "no sé nada".
 - **Histórica (principal)**: la de la sección anterior, 286 siniestros imaginarios.
-- **Escéptica**: cree que la localidad es igual a Bogotá (p₀) con tanto peso como sus propios datos.
+- **Escéptica**: cree que la localidad es igual a Bogotá (p₀), con un peso fijo de 286 siniestros, el mismo de la prior histórica. Así solo cambia el centro de la prior, no su peso, y no depende de los datos de la localidad.
 
 ```{r}
 sens_loc <- function(cod) {
   dd <- rec %>% filter(CODIGO_LOCALIDAD == cod); y <- sum(dd$y); n <- nrow(dd)
   pr <- list(uniforme = c(1, 1), jeffreys = c(0.5, 0.5), historica = c(aH, bH),
-             esceptica = c(1 + n * p0, 1 + n * (1 - p0)))
+             esceptica = c(286 * p0, 286 * (1 - p0)))
   t(sapply(pr, function(ab) c(peso = sum(ab), datos = n,
                               resumen(ab[1] + y, ab[2] + n - y)[c("media", "li", "ls", "p_mayor_p0")])))
 }
@@ -557,8 +557,8 @@ sens_loc(20)   # Sumapaz, 6
 ```
 
 - **Usme y Kennedy:** la conclusión no cambia con ninguna prior. Usme queda por encima de p₀ incluso
-  con la escéptica (media 2,44 %, intervalo [1,96 %; 2,97 %]).
-- **La Candelaria (407 siniestros, 5 con muertos):** la media va de 1,35 % a 1,47 %, pero todas
+  con la escéptica (media 3,15 %, intervalo [2,44 %; 3,94 %]).
+- **La Candelaria (407 siniestros, 5 con muertos):** la media va de 1,30 % a 1,47 %, pero todas
   concluyen lo mismo: no se distingue de la ciudad.
 - **Sumapaz (6 siniestros, 3 con muertos):** con la uniforme la media es 50 %; con la histórica,
   2,6 %. **Aquí la prior lo decide todo**: seis siniestros no alcanzan para decir nada por sí solos.
@@ -790,7 +790,7 @@ LINEX, como anticipaba H5.
 
 ## Cada estimador es óptimo bajo *su* pérdida
 
-Las cinco funciones de pérdida son $L(d,p)$: cuadrática $(d-p)^2$; cuadrática relativa $(d-p)^2/p^2$; lineal asimétrica ($k_1 = 3$ si $d<p$, $k_2 = 1$ si $d>p$); todo o nada ($\varepsilon = 0{,}0005$, es decir 0,05 pp) y LINEX con $a = -200$. La tabla cruza los cinco estimadores de Bayes de $p_{\text{Usme}}$ (filas) con las cinco pérdidas (columnas): cada celda es la **pérdida esperada posterior dividida por la mínima de su columna** (1,00 = óptimo bajo esa pérdida).
+Las cinco funciones de pérdida son $L(d,p)$: cuadrática $(d-p)^2$; cuadrática relativa $(d-p)^2/p^2$; lineal asimétrica ($k_1 = 3$ si $d<p$, $k_2 = 1$ si $d>p$); todo o nada ($\varepsilon = 0{,}0005$, es decir 0,05 pp) y LINEX con $a = -200$. La tabla cruza los cinco estimadores de Bayes de $p_{\text{Usme}}$ (filas) con las cinco pérdidas (columnas): cada celda es la **pérdida esperada posterior dividida por la mínima de su columna** (1,00 = óptimo bajo esa pérdida). Con la pérdida de todo o nada, la moda es el límite del estimador exacto cuando la tolerancia ε tiende a 0; con ε = 0,0005 se reporta como aproximación, no como solución exacta.
 
 ```{r cruce-perdidas}
 eps_tn <- 0.0005
@@ -828,6 +828,15 @@ tab %>% mutate(p_alto = 1 - pbeta(1.5 * p0, a, b), intervenir = p_alto > C1 / (C
 
 Se intervienen Usme (0,999), Ciudad Bolívar (0,98) y Rafael Uribe Uribe (0,77). Sumapaz también
 pasa el umbral (0,68), pero con solo 6 siniestros esa decisión la toma casi entera la prior.
+
+Eso es prioridad por letalidad: no dice cuántos muertos se evitarían. Para ver el peso de cada localidad se comparan los siniestros con muertos observados y los esperados según la posterior (2018–2020, sin cuarentena):
+
+```{r siniestros-con-muertos}
+tab %>% mutate(esperados = round(n * media, 1)) %>% arrange(desc(esperados)) %>%
+  select(localidad, siniestros = n, con_muertos_observados = y, con_muertos_esperados = esperados)
+```
+
+Usme tiene la mayor letalidad por siniestro, pero solo 1.811 siniestros en el periodo. En número esperado de siniestros con muertos ocupa el **puesto 9 de 19** (unos 58): ocho localidades tienen más, entre ellas Kennedy (unos 147), Engativá (116), Fontibón (103), Puente Aranda (95) y Ciudad Bolívar (93). Si el criterio fuera reducir el número total de siniestros con muertos, la prioridad no sería Usme: ese criterio es distinto al que sostiene la conclusión, y el análisis no estima el efecto de ninguna intervención para elegir entre ambos.
 
 ### La decisión con riesgo y pérdida explícitos
 
@@ -1140,8 +1149,9 @@ cifra decimal.
 - **Cuarentena.** Los siniestros fueron menos pero más mortales (razón ≈ 1,36), y el modelo ajustado con 2018–2019 no pudo predecirlo (127 observados frente a [74; 113]).
 - **JAGS.** Reproduce las posteriores analíticas (Beta–Binomial y Gamma–Poisson) con $\hat R \approx 1$, y permite el modelo jerárquico, que no tiene forma cerrada.
 - **Pérdidas.** Cada estimador es óptimo bajo su pérdida; cuanto más incierta la posterior (La Candelaria), más se separan los cinco estimadores.
+- **Recomendación.** Lo que el análisis sostiene es una prioridad por letalidad: Usme tiene la mayor probabilidad de que un siniestro deje un muerto. Decidir dónde intervenir primero exige muertes esperadas y el efecto de cada intervención, que este análisis no estima; por eso la conclusión se formula como prioridad por letalidad y no como reducción de muertes.
 
-**Limitaciones.** (1) $p$ es una *proporción* de siniestros con muertos: no mide riesgo por habitante ni por kilómetro recorrido. (2) Los siniestros con solo daños se subregistran más que los fatales, lo que puede inflar $p$ en algunas localidades. (3) La localidad es la del lugar del siniestro, no la de residencia de las víctimas. (4) En la cuarentena no solo cambió el tráfico, también los horarios y el tipo de vehículos. (5) Kennedy muestra una leve sobredispersión, y el conteo diario tiene efecto del día de la semana y un día extremo que la Poisson no explica. (6) Usme se eligió después de ver los datos; el modelo jerárquico y la probabilidad de ser la mayor lo reconocen. (7) El ancho del ROPE y las constantes de las funciones de pérdida son supuestos de quien analiza.
+**Limitaciones.** (1) $p$ es una *proporción* de siniestros con muertos: no mide riesgo por habitante ni por kilómetro recorrido. (2) Los siniestros con solo daños se subregistran más que los fatales, lo que puede inflar $p$ en algunas localidades. (3) La localidad es la del lugar del siniestro, no la de residencia de las víctimas. (4) En la cuarentena no solo cambió el tráfico, también los horarios y el tipo de vehículos. (5) Kennedy muestra una leve sobredispersión, y el conteo diario tiene efecto del día de la semana y un día extremo que la Poisson no explica. (6) Usme se eligió después de ver los datos; el modelo jerárquico y la probabilidad de ser la mayor lo reconocen. (7) El ancho del ROPE y las constantes de las funciones de pérdida son supuestos de quien analiza. (8) La base solo indica si cada siniestro dejó al menos un fallecido, no cuántos fallecieron: el análisis cuenta siniestros con muertos, no muertes. (9) La base no trae tráfico, población ni kilómetros recorridos por localidad, así que no se ajusta por exposición y la comparación entre localidades es de proporciones.
 
 # Contraste de las hipótesis
 
