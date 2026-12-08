@@ -11,7 +11,7 @@
 
 <meta name="author" content="Maria Paula Bonilla Martinez · Juan Sebastián Guayazán Clavijo" />
 
-<meta name="date" content="2026-11-03" />
+<meta name="date" content="2026-12-08" />
 
 <title>Letalidad vial por localidad en Bogotá: estimación bayesiana de la probabilidad de siniestro con muertos (2015–2020)</title>
 
@@ -1574,7 +1574,7 @@ estimación bayesiana de la probabilidad de siniestro con muertos
 Beta–Binomial y Gamma–Poisson con pruebas de bondad de ajuste</h3>
 <h4 class="author">Maria Paula Bonilla Martinez · Juan Sebastián
 Guayazán Clavijo</h4>
-<h4 class="date">2026-11-03</h4>
+<h4 class="date">2026-12-08</h4>
 
 </div>
 
@@ -1605,9 +1605,11 @@ cuarentena de 2020 frente al periodo normal, y <strong>evaluar</strong>
 si un modelo ajustado con 2018–2019 predice cada periodo.</li>
 <li><strong>Analizar</strong> qué tanto dependen las conclusiones de la
 prior elegida (histórica, Jeffreys, uniforme y escéptica).</li>
-<li><strong>Estimar</strong>, con funciones de pérdida explícitas, qué
-localidades conviene intervenir primero y qué tan robusta es esa
-decisión.</li>
+<li><strong>Estimar</strong> la letalidad por localidad con intervalos
+de credibilidad y <strong>comparar</strong> cada localidad con la
+ciudad; con funciones de pérdida explícitas, medir qué tan robusta es la
+ordenación por letalidad y cuántos siniestros con muertos se esperan en
+cada localidad.</li>
 <li><strong>Contrastar</strong> los resultados analíticos con simulación
 MCMC en JAGS y <strong>extenderlos</strong> a un modelo jerárquico que
 corrija haber elegido la localidad más extrema.</li>
@@ -2518,45 +2520,47 @@ estándar de decir “no sé nada”.</li>
 <li><strong>Histórica (principal)</strong>: la de la sección anterior,
 286 siniestros imaginarios.</li>
 <li><strong>Escéptica</strong>: cree que la localidad es igual a Bogotá
-(p₀) con tanto peso como sus propios datos.</li>
+(p₀), con un peso fijo de 286 siniestros, el mismo de la prior
+histórica. Así solo cambia el centro de la prior, no su peso, y no
+depende de los datos de la localidad.</li>
 </ul>
 <pre class="r"><code>sens_loc &lt;- function(cod) {
   dd &lt;- rec %&gt;% filter(CODIGO_LOCALIDAD == cod); y &lt;- sum(dd$y); n &lt;- nrow(dd)
   pr &lt;- list(uniforme = c(1, 1), jeffreys = c(0.5, 0.5), historica = c(aH, bH),
-             esceptica = c(1 + n * p0, 1 + n * (1 - p0)))
+             esceptica = c(286 * p0, 286 * (1 - p0)))
   t(sapply(pr, function(ab) c(peso = sum(ab), datos = n,
                               resumen(ab[1] + y, ab[2] + n - y)[c(&quot;media&quot;, &quot;li&quot;, &quot;ls&quot;, &quot;p_mayor_p0&quot;)])))
 }
 sens_loc(5)    # Usme, 1.811 siniestros</code></pre>
-<pre><code>##               peso datos      media         li         ls p_mayor_p0
-## uniforme     2,000  1811 0,03474903 0,02681820 0,04365113  1,0000000
-## jeffreys     1,000  1811 0,03449227 0,02658979 0,04336708  1,0000000
-## historica  285,895  1811 0,03176245 0,02469053 0,03967957  1,0000000
-## esceptica 1813,000  1811 0,02439726 0,01962830 0,02966306  0,9999991</code></pre>
+<pre><code>##              peso datos      media         li         ls p_mayor_p0
+## uniforme    2,000  1811 0,03474903 0,02681820 0,04365113          1
+## jeffreys    1,000  1811 0,03449227 0,02658979 0,04336708          1
+## historica 285,895  1811 0,03176245 0,02469053 0,03967957          1
+## esceptica 286,000  1811 0,03148009 0,02444096 0,03936486          1</code></pre>
 <pre class="r"><code>sens_loc(8)    # Kennedy, 9.793</code></pre>
-<pre><code>##               peso datos      media         li         ls p_mayor_p0
-## uniforme     2,000  9793 0,01510975 0,01278918 0,01761778  0,8070392
-## jeffreys     1,000  9793 0,01506024 0,01274347 0,01756451  0,7956771
-## historica  285,895  9793 0,01504158 0,01275789 0,01750749  0,7948623
-## esceptica 9795,000  9793 0,01457195 0,01294132 0,01629646  0,7312722</code></pre>
+<pre><code>##              peso datos      media         li         ls p_mayor_p0
+## uniforme    2,000  9793 0,01510975 0,01278918 0,01761778  0,8070392
+## jeffreys    1,000  9793 0,01506024 0,01274347 0,01756451  0,7956771
+## historica 285,895  9793 0,01504158 0,01275789 0,01750749  0,7948623
+## esceptica 286,000  9793 0,01498301 0,01270390 0,01744435  0,7806750</code></pre>
 <pre class="r"><code>sens_loc(17)   # La Candelaria, 407</code></pre>
 <pre><code>##              peso datos      media          li         ls p_mayor_p0
 ## uniforme    2,000   407 0,01466993 0,005415419 0,02836577  0,4897898
 ## jeffreys    1,000   407 0,01348039 0,004702663 0,02671570  0,4071007
 ## historica 285,895   407 0,01385857 0,006556618 0,02379900  0,4424307
-## esceptica 409,000   407 0,01435277 0,007377076 0,02356974  0,4925906</code></pre>
+## esceptica 286,000   407 0,01300684 0,005977239 0,02267773  0,3665126</code></pre>
 <pre class="r"><code>sens_loc(20)   # Sumapaz, 6</code></pre>
-<pre><code>##              peso datos      media         li         ls p_mayor_p0
-## uniforme    2,000     6 0,50000000 0,18405157 0,81594843  0,9999987
-## jeffreys    1,000     6 0,50000000 0,16680820 0,83319180  0,9999941
-## historica 285,895     6 0,02604543 0,01105450 0,04713249  0,9246417
-## esceptica   8,000     6 0,29172888 0,09467997 0,54480654  0,9999814</code></pre>
+<pre><code>##              peso datos      media          li         ls p_mayor_p0
+## uniforme    2,000     6 0,50000000 0,184051568 0,81594843  0,9999987
+## jeffreys    1,000     6 0,50000000 0,166808197 0,83319180  0,9999941
+## historica 285,895     6 0,02604543 0,011054500 0,04713249  0,9246417
+## esceptica 286,000     6 0,02401965 0,009754675 0,04439918  0,8830229</code></pre>
 <ul>
 <li><strong>Usme y Kennedy:</strong> la conclusión no cambia con ninguna
-prior. Usme queda por encima de p₀ incluso con la escéptica (media 2,44
-%, intervalo [1,96 %; 2,97 %]).</li>
+prior. Usme queda por encima de p₀ incluso con la escéptica (media 3,15
+%, intervalo [2,44 %; 3,94 %]).</li>
 <li><strong>La Candelaria (407 siniestros, 5 con muertos):</strong> la
-media va de 1,35 % a 1,47 %, pero todas concluyen lo mismo: no se
+media va de 1,30 % a 1,47 %, pero todas concluyen lo mismo: no se
 distingue de la ciudad.</li>
 <li><strong>Sumapaz (6 siniestros, 3 con muertos):</strong> con la
 uniforme la media es 50 %; con la histórica, 2,6 %. <strong>Aquí la
@@ -2885,7 +2889,9 @@ lineal asimétrica y la LINEX, como anticipaba H5.</p>
 tabla cruza los cinco estimadores de Bayes de <span class="math inline">\(p_{\text{Usme}}\)</span> (filas) con las cinco
 pérdidas (columnas): cada celda es la <strong>pérdida esperada posterior
 dividida por la mínima de su columna</strong> (1,00 = óptimo bajo esa
-pérdida).</p>
+pérdida). Con la pérdida de todo o nada, la moda es el límite del
+estimador exacto cuando la tolerancia ε tiende a 0; con ε = 0,0005 se
+reporta como aproximación, no como solución exacta.</p>
 <pre class="r"><code>eps_tn &lt;- 0.0005
 perd_esp &lt;- function(d, a, b, tipo) {                    # E[L(d, p) | datos] con p ~ Beta(a, b)
   if (tipo == &quot;todo&quot;) return(1 - (pbeta(d + eps_tn, a, b) - pbeta(d - eps_tn, a, b)))
@@ -2953,6 +2959,44 @@ tab %&gt;% mutate(p_alto = 1 - pbeta(1.5 * p0, a, b), intervenir = p_alto &gt; C
 <p>Se intervienen Usme (0,999), Ciudad Bolívar (0,98) y Rafael Uribe
 Uribe (0,77). Sumapaz también pasa el umbral (0,68), pero con solo 6
 siniestros esa decisión la toma casi entera la prior.</p>
+<p>Eso es prioridad por letalidad: no dice cuántos muertos se evitarían.
+Para ver el peso de cada localidad se comparan los siniestros con
+muertos observados y los esperados según la posterior (2018–2020, sin
+cuarentena):</p>
+<pre class="r"><code>tab %&gt;% mutate(esperados = round(n * media, 1)) %&gt;% arrange(desc(esperados)) %&gt;%
+  select(localidad, siniestros = n, con_muertos_observados = y, con_muertos_esperados = esperados)</code></pre>
+<pre><code>## # A tibble: 20 × 4
+##    localidad          siniestros con_muertos_observados con_muertos_esperados
+##    &lt;chr&gt;                   &lt;int&gt;                  &lt;int&gt;                 &lt;dbl&gt;
+##  1 Kennedy                  9793                    147                 147. 
+##  2 Engativá                 8761                    115                 116. 
+##  3 Fontibón                 7241                    102                 103. 
+##  4 Puente Aranda            6291                     95                  95.3
+##  5 Ciudad Bolívar           3581                     96                  93.2
+##  6 Suba                     7542                     92                  93.1
+##  7 Bosa                     4781                     82                  81.7
+##  8 Usaquén                  8727                     67                  69.3
+##  9 Usme                     1811                     62                  57.5
+## 10 Rafael Uribe Uribe       2230                     54                  51.9
+## 11 Tunjuelito               2550                     48                  47.3
+## 12 San Cristóbal            2697                     45                  44.8
+## 13 Teusaquillo              4540                     41                  42.9
+## 14 Chapinero                4947                     38                  40.3
+## 15 Santa Fe                 2675                     39                  39.4
+## 16 Los Mártires             2929                     38                  38.8
+## 17 Barrios Unidos           4618                     36                  38.2
+## 18 Antonio Nariño           1802                     29                  29  
+## 19 La Candelaria             407                      5                   5.6
+## 20 Sumapaz                     6                      3                   0.2</code></pre>
+<p>Usme tiene la mayor letalidad por siniestro, pero solo 1.811
+siniestros en el periodo. En número esperado de siniestros con muertos
+ocupa el <strong>puesto 9 de 19</strong> (unos 58): ocho localidades
+tienen más, entre ellas Kennedy (unos 147), Engativá (116), Fontibón
+(103), Puente Aranda (95) y Ciudad Bolívar (93). Si el criterio fuera
+reducir el número total de siniestros con muertos, la prioridad no sería
+Usme: ese criterio es distinto al que sostiene la conclusión, y el
+análisis no estima el efecto de ninguna intervención para elegir entre
+ambos.</p>
 <div id="la-decisión-con-riesgo-y-pérdida-explícitos" class="section level3" number="15.2.1">
 <h3><span class="header-section-number">15.2.1</span> La decisión con
 riesgo y pérdida explícitos</h3>
@@ -3561,6 +3605,12 @@ cerrada.</li>
 <li><strong>Pérdidas.</strong> Cada estimador es óptimo bajo su pérdida;
 cuanto más incierta la posterior (La Candelaria), más se separan los
 cinco estimadores.</li>
+<li><strong>Recomendación.</strong> Lo que el análisis sostiene es una
+prioridad por letalidad: Usme tiene la mayor probabilidad de que un
+siniestro deje un muerto. Decidir dónde intervenir primero exige muertes
+esperadas y el efecto de cada intervención, que este análisis no estima;
+por eso la conclusión se formula como prioridad por letalidad y no como
+reducción de muertes.</li>
 </ul>
 <p><strong>Limitaciones.</strong> (1) <span class="math inline">\(p\)</span> es una <em>proporción</em> de
 siniestros con muertos: no mide riesgo por habitante ni por kilómetro
@@ -3573,7 +3623,12 @@ muestra una leve sobredispersión, y el conteo diario tiene efecto del
 día de la semana y un día extremo que la Poisson no explica. (6) Usme se
 eligió después de ver los datos; el modelo jerárquico y la probabilidad
 de ser la mayor lo reconocen. (7) El ancho del ROPE y las constantes de
-las funciones de pérdida son supuestos de quien analiza.</p>
+las funciones de pérdida son supuestos de quien analiza. (8) La base
+solo indica si cada siniestro dejó al menos un fallecido, no cuántos
+fallecieron: el análisis cuenta siniestros con muertos, no muertes. (9)
+La base no trae tráfico, población ni kilómetros recorridos por
+localidad, así que no se ajusta por exposición y la comparación entre
+localidades es de proporciones.</p>
 </div>
 <div id="contraste-de-las-hipótesis" class="section level1" number="20">
 <h1><span class="header-section-number">20</span> Contraste de las
@@ -3597,11 +3652,11 @@ hip &lt;- data.frame(
                 paste0(&quot;minimo = &quot;, format(min(P_H3), digits = 7)), sprintf(&quot;%d de %d dentro&quot;, sum(dentro4), length(dentro4))),
   se_cumple = c(P_H1 &gt; 0.95, P_H2 &gt; 0.95, all(P_H3 &gt; 0.99), all(dentro4)))
 hip</code></pre>
-<pre><code>##                                          hipotesis          resultado se_cumple
-## 1              H1: Usme supera al resto en &gt;= 1 pp          P = 0,988      TRUE
-## 2              H2: razon cuarentena/normal &gt;= 1,25          P = 0,800     FALSE
-## 3            H3: P(p &gt; p0) &gt; 0,99 con las 4 priors minimo = 0,9999991      TRUE
-## 4 H4: observado 2020 dentro del IC 95 % predictivo      3 de 3 dentro      TRUE</code></pre>
+<pre><code>##                                          hipotesis     resultado se_cumple
+## 1              H1: Usme supera al resto en &gt;= 1 pp     P = 0,988      TRUE
+## 2              H2: razon cuarentena/normal &gt;= 1,25     P = 0,800     FALSE
+## 3            H3: P(p &gt; p0) &gt; 0,99 con las 4 priors    minimo = 1      TRUE
+## 4 H4: observado 2020 dentro del IC 95 % predictivo 3 de 3 dentro      TRUE</code></pre>
 <ul>
 <li><strong>H1</strong> (se cumple): la probabilidad posterior de que
 Usme supere al resto en al menos 1 pp es 0,988. La diferencia estimada
@@ -3615,7 +3670,7 @@ pero <strong>no con la certeza exigida para una razón de 1,25</strong>.
 Se reporta como hipótesis no cumplida: es un resultado válido, que
 además indica que la magnitud real del efecto es incierta.</li>
 <li><strong>H3</strong> (se cumple): con las cuatro priors, <span class="math inline">\(P(p&gt;p_0\mid\text{datos})\)</span> es siempre
-mayor a 0,999999.</li>
+mayor a 1.</li>
 <li><strong>H4</strong> (se cumple): el modelo ajustado con 2018–2019
 predice dentro del intervalo del 95 % 3 de las 3 series (Bogotá, Usme y
 Kennedy). La <strong>cuarentena</strong>, en cambio, queda fuera: no se
@@ -3626,9 +3681,9 @@ parece a lo que el modelo con periodo normal predice.</li>
 <h1><span class="header-section-number">21</span> Bibliografía</h1>
 <p>Berger, J. O. (1985). <em>Statistical decision theory and Bayesian
 analysis</em> (2.ª ed.). Springer.</p>
-<p>Correa Morales, J. C., y Barrera Causil, C. J. (2018).
-<em>Introducción a la estadística bayesiana</em>. Fondo Editorial
-ITM.</p>
+<p>Correa Morales, J. C., y Barrera Causil, C. J. (2019).
+<em>Introducción a la estadística bayesiana</em>. Instituto Tecnológico
+Metropolitano (ITM).</p>
 <p>Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A.,
 y Rubin, D. B. (2013). <em>Bayesian data analysis</em> (3.ª ed.). CRC
 Press.</p>

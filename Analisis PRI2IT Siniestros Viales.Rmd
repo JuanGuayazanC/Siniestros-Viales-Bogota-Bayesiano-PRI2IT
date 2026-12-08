@@ -1186,7 +1186,7 @@ hip
 
 Berger, J. O. (1985). *Statistical decision theory and Bayesian analysis* (2.ª ed.). Springer.
 
-Correa Morales, J. C., y Barrera Causil, C. J. (2018). *Introducción a la estadística bayesiana*. Fondo Editorial ITM.
+Correa Morales, J. C., y Barrera Causil, C. J. (2019). *Introducción a la estadística bayesiana*. Instituto Tecnológico Metropolitano (ITM).
 
 Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., y Rubin, D. B. (2013). *Bayesian data analysis* (3.ª ed.). CRC Press.
 

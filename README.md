@@ -46,6 +46,7 @@ Escuela Colombiana de Ingeniería Julio Garavito
 - Usme (3,2 %), Ciudad Bolívar (2,6 %) y Rafael Uribe Uribe (2,3 %) están claramente por encima de Bogotá (1,40 % en 2018-2020); Kennedy es compatible con la ciudad.
 - En la cuarentena de 2020 hubo menos siniestros, pero más mortales (1,89 % frente a 1,40 %).
 - Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
+- La conclusión es una **prioridad por letalidad**: Usme tiene la mayor probabilidad de que un siniestro deje muertos. En número esperado de siniestros con muertos ocupa el puesto 9 de 19 (unos 58), y el análisis no estima el efecto de intervenir, así que no dice cuántas muertes se evitarían.
 
 ---
 
