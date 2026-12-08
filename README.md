@@ -9,7 +9,7 @@ Estimación bayesiana de la probabilidad de que un siniestro vial tenga muertos,
 ## 👥 Autores
 
 JUAN DANIEL TRIANA MANJARRÉS  
-- MARÍA PAULA BONILLA MARTÍNEZ  
+- MARÍA PAULA BONILLA MARTÍNEZ → [maria.bmartinez@mail.escuelaing.edu.co](mailto:maria.bmartinez@mail.escuelaing.edu.co)  
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
 
 Proyecto Integrador 2 — Estadística Bayesiana  
