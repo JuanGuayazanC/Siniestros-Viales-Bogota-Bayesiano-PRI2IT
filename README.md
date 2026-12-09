@@ -13,8 +13,8 @@ JUAN DANIEL TRIANA MANJARRÉS
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
 
 Proyecto Integrador 2  
-Programa de Ingeniería Estadística  
 Coordinación de Ingeniería Estadística  
+Programa de Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
 
