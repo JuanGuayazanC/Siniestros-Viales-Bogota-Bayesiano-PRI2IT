@@ -17,6 +17,7 @@ subtitle: Probabilidad e Inferencia · Modelos bayesianos Beta–Binomial y Gamm
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 options(OutDec = ",")   # coma decimal en todo el informe
+knitr::opts_knit$set(root.dir = normalizePath(".."))   # las rutas data/ y outputs/ parten de la raíz del repo
 ```
 
 # Objetivos e hipótesis
@@ -79,7 +80,7 @@ alrededor de un minuto porque pesa casi 50 MB.
 
 ```{r}
 archivo <- "siniestros_viales_consolidados_bogota_dc.xlsx"
-ruta <- if (file.exists(file.path("data", "raw", archivo))) file.path("data", "raw", archivo) else archivo   # en el repo o junto al Rmd
+ruta <- if (file.exists(file.path("data", "raw", archivo))) file.path("data", "raw", archivo) else archivo   # en data/raw/ o en la raíz del repo
 sin   <- read_excel(ruta, sheet = "SINIESTROS", guess_max = 200000)   
 actor <- read_excel(ruta, sheet = "ACTOR_VIAL", guess_max = 200000)
 dim(sin); names(sin)

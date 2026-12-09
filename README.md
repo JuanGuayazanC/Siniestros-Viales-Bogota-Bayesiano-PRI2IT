@@ -82,17 +82,13 @@ git clone https://github.com/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PR
 
 ## ▶️ Uso
 
-Abrir el Rmd principal en RStudio y ejecutar o hacer Knit. Leer el xlsx tarda un par de minutos.
+Abrir `analysis/informe-letalidad-vial.Rmd` en RStudio y ejecutar o hacer Knit. Leer el xlsx tarda un par de minutos.
 
-- `Analisis PRI2IT Siniestros Viales.Rmd`: análisis completo y reproducible (supuestos, prior histórica, Beta-Binomial por localidad, cuarentena de 2020, sensibilidad, validación predictiva, Gamma-Poisson, intervalos HPD, funciones de pérdida, ROPE y factor de Bayes, JAGS y extensión jerárquica).
+- `analysis/informe-letalidad-vial.Rmd`: análisis completo y reproducible (supuestos, prior histórica, Beta-Binomial por localidad, cuarentena de 2020, sensibilidad, validación predictiva, Gamma-Poisson, intervalos HPD, funciones de pérdida, ROPE y factor de Bayes, JAGS y extensión jerárquica).
 - `app/app.R`: aplicación Shiny local de decisión por localidad.
-- `borrador_usme_JS.Rmd`: borrador previo centrado en Usme; queda como referencia.
 - `scripts/00_importar.R`, `scripts/01_eda.R` y `scripts/02_eda_completo.R`: EDA exploratorio inicial.
 - `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*`: análisis piloto anterior (prior Bogotá 2015–2019 y Usme 2020).
 - `scripts/04_figuras_presentacion.R`: genera figuras para Canva con el periodo y prior del diseño final.
-
-> [!WARNING]
-> `docs/informe_siniestros_viales.html` es un render anterior y está **desactualizado** respecto al Rmd actual; volver a tejer antes de usarlo como informe final.
 
 > [!NOTE]
 > Los scripts `03_*` y las salidas `10_usme_*` **no son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
@@ -109,13 +105,11 @@ Este proyecto no incluye pruebas automatizadas. La verificación del modelo se h
 
 ```bash
 📦 Siniestros-Viales-Bogota-Bayesiano-PRI2IT
+ ┣ 📂 analysis/
+ ┃ ┗ 📜 informe-letalidad-vial.Rmd             # Informe principal
  ┣ 📂 app/
  ┃ ┗ 📜 app.R                                   # Aplicación Shiny local
- ┣ 📂 data/raw/                                 # Datos originales (no se versionan)
- ┣ 📂 docs/
- ┃ ┣ 📜 Documento_final_PRI2IT.docx
- ┃ ┣ 📜 Guion_exposicion_PRI2IT.docx / .pdf
- ┃ ┗ 📜 informe_siniestros_viales.html
+ ┣ 📂 data/                                     # raw/ y processed/ (no se versionan)
  ┣ 📂 outputs/
  ┃ ┣ 📂 figures/                                # Figuras del análisis y de la presentación
  ┃ ┗ 📂 tables/                                 # Tablas CSV del análisis
@@ -125,9 +119,8 @@ Este proyecto no incluye pruebas automatizadas. La verificación del modelo se h
  ┃ ┣ 📜 02_eda_completo.R
  ┃ ┣ 📜 03_beta_binomial_usme.R
  ┃ ┗ 📜 04_figuras_presentacion.R
- ┣ 📜 Analisis PRI2IT Siniestros Viales.Rmd     # Informe principal
- ┣ 📜 borrador_usme_JS.Rmd
  ┣ 📜 .gitignore
+ ┣ 📜 LICENSE
  ┗ 📜 README.md
 ```
 
@@ -135,7 +128,7 @@ Este proyecto no incluye pruebas automatizadas. La verificación del modelo se h
 
 ## 📌 TODOs / Funcionalidades Futuras
 
-* [ ] Volver a tejer `docs/informe_siniestros_viales.html` con el Rmd actual
+* [ ] Tejer el informe final con `analysis/informe-letalidad-vial.Rmd`
 
 ---
 
