@@ -48,8 +48,9 @@ Escuela Colombiana de Ingeniería Julio Garavito
 
 - Proporción de siniestros con muertos: 1,53 % en Bogotá. No es constante entre años ni entre localidades.
 - Usme (3,2 %), Ciudad Bolívar (2,6 %) y Rafael Uribe Uribe (2,3 %) están claramente por encima de Bogotá (1,40 % en 2018-2020); Kennedy es compatible con la ciudad.
-- En la cuarentena de 2020 hubo menos siniestros pero más mortales (1,89 % frente a 1,40 %).
+- En la cuarentena de 2020 hubo menos siniestros pero más mortales (1,90 % frente a 1,40 %).
 - Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
+- La conclusión es una **prioridad por letalidad**: Usme tiene la mayor probabilidad de que un siniestro deje muertos. En número esperado de siniestros con muertos ocupa el puesto 9 de 19 (unos 58), y el análisis no estima el efecto de intervenir, así que no dice cuántas muertes se evitarían.
 
 ---
 
@@ -87,11 +88,11 @@ Abrir `analysis/informe-letalidad-vial.Rmd` en RStudio y ejecutar o hacer Knit. 
 - `analysis/informe-letalidad-vial.Rmd`: análisis completo y reproducible (supuestos, prior histórica, Beta-Binomial por localidad, cuarentena de 2020, sensibilidad, validación predictiva, Gamma-Poisson, intervalos HPD, funciones de pérdida, ROPE y factor de Bayes, JAGS y extensión jerárquica).
 - `app/app.R`: aplicación Shiny local de decisión por localidad.
 - `scripts/00_importar.R`, `scripts/01_eda.R` y `scripts/02_eda_completo.R`: EDA exploratorio inicial.
-- `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*`: análisis piloto anterior (prior Bogotá 2015–2019 y Usme 2020).
 - `scripts/04_figuras_presentacion.R`: genera figuras para Canva con el periodo y prior del diseño final.
+- `docs/`: documento final, guion de exposición e informe HTML. El informe HTML es un render anterior y está **desactualizado**; vuelve a tejer el Rmd antes de usarlo como informe final.
 
 > [!NOTE]
-> Los scripts `03_*` y las salidas `10_usme_*` **no son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
+> `archivo/` contiene el borrador previo, el script `03_beta_binomial_usme.R` y las salidas `10_usme_*` de un análisis piloto (prior Bogotá 2015–2019 y Usme 2020). **No son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
 
 ---
 
@@ -117,8 +118,9 @@ Este proyecto no incluye pruebas automatizadas. La verificación del modelo se h
  ┃ ┣ 📜 00_importar.R
  ┃ ┣ 📜 01_eda.R
  ┃ ┣ 📜 02_eda_completo.R
- ┃ ┣ 📜 03_beta_binomial_usme.R
  ┃ ┗ 📜 04_figuras_presentacion.R
+ ┣ 📂 docs/                                     # Documento final, guion e informe HTML
+ ┣ 📂 archivo/                                  # Borrador previo y análisis piloto (no es el final)
  ┣ 📜 .gitignore
  ┣ 📜 LICENSE
  ┗ 📜 README.md
@@ -129,6 +131,7 @@ Este proyecto no incluye pruebas automatizadas. La verificación del modelo se h
 ## 📌 TODOs / Funcionalidades Futuras
 
 * [ ] Tejer el informe final con `analysis/informe-letalidad-vial.Rmd`
+* [ ] Volver a tejer `docs/informe_siniestros_viales.html` con el Rmd actual
 
 ---
 
