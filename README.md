@@ -12,7 +12,7 @@ JUAN DANIEL TRIANA MANJARRÉS
 - MARÍA PAULA BONILLA MARTÍNEZ → [maria.bmartinez@mail.escuelaing.edu.co](mailto:maria.bmartinez@mail.escuelaing.edu.co)  
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
 
-Proyecto Integrador 2  
+Proyecto Integrador 2 – Aprendizaje Estadístico 3  
 Coordinación de Ingeniería Estadística  
 Programa de Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
