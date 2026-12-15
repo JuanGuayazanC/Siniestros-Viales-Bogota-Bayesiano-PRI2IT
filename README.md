@@ -1,149 +1,141 @@
-# 📌 Letalidad Vial por Localidad en Bogotá
+# Letalidad Vial por Localidad en Bogotá
 
 > ⚠️ Estado: ***EN DESARROLLO*** Versión académica
 
-Estimación bayesiana de la probabilidad de que un siniestro vial tenga muertos, por localidad de Bogotá (2015–2020). Combina modelos Beta-Binomial y Gamma-Poisson con pruebas de bondad de ajuste, verificación en JAGS, un modelo jerárquico y una aplicación Shiny local para decidir por localidad.
+Estimación bayesiana de la probabilidad de siniestro vial con muertos por localidad de Bogotá (2015–2020), en R.
 
----
+## Pregunta de investigación
 
-## 👥 Autores
+¿Qué probabilidad tiene un siniestro vial de dejar al menos un muerto en cada localidad de Bogotá entre 2018 y 2020, y qué localidades están por encima del resto de la ciudad? Responderla ayuda a decidir dónde intervenir primero. El proyecto también pregunta si la cuarentena de 2020 cambió esa probabilidad y qué tanto dependen las conclusiones de la información previa (la prior) que se use.
+
+## Hallazgos principales
+
+- La proporción de siniestros con muertos en Bogotá es 1,53 %, y no es constante ni entre años ni entre localidades.
+- Usme (3,2 %), Ciudad Bolívar (2,6 %) y Rafael Uribe Uribe (2,3 %) están claramente por encima de Bogotá (1,40 % en 2018–2020); Kennedy es compatible con la ciudad.
+- En la cuarentena de 2020 hubo menos siniestros, pero más mortales: 1,89 % frente a 1,40 %.
+- Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
+
+## Datos
+
+| | |
+|---|---|
+| Fuente | [Siniestros Viales Consolidados Bogotá D.C.](https://datosabiertos.bogota.gov.co/dataset/siniestros-viales-consolidados-bogota-d-c), Secretaría Distrital de Movilidad |
+| Licencia de los datos | CC BY 4.0 |
+| Cobertura | Bogotá, del 2015-01-01 al 2020-12-31: 196.152 siniestros y 422.416 actores viales |
+| Unidad de observación | Un siniestro vial (hoja `SINIESTROS`); los actores viales están en la hoja `ACTOR_VIAL` |
+| Variables clave | Gravedad del siniestro (con muertos o no), localidad, fecha y hora, y clase de siniestro |
+
+> [!IMPORTANT]
+> Los datos crudos no están en el repositorio porque el archivo pesa unos 49 MB. Descárgalos de la fuente y guárdalos en `data/raw/siniestros_viales_consolidados_bogota_dc.xlsx`.
+
+## Metodología
+
+1. **Depuración:** faltantes y duplicados en las variables que se usan.
+2. **Análisis exploratorio:** proporción de siniestros con muertos por año, mes, día, hora, clase de siniestro, localidad y actor vial.
+3. **Supuestos del modelo Binomial:** independencia (prueba de rachas), probabilidad constante (homogeneidad), bondad de ajuste por grupos y sobredispersión.
+4. **Modelo Beta–Binomial por localidad,** con una prior construida con 2015–2017:
+
+$$
+p \sim \text{Beta}(a, b), \qquad y \mid p \sim \text{Binomial}(n, p), \qquad p \mid y \sim \text{Beta}(a + y,\ b + n - y)
+$$
+
+5. **Contrastes bayesianos** de cada localidad frente al resto de la ciudad, con factor de Bayes y ROPE; efecto de la cuarentena de 2020.
+6. **Sensibilidad a la prior** (histórica, Jeffreys, uniforme y escéptica) y **validación predictiva** con 2018–2019.
+7. **Modelo Gamma–Poisson** para los siniestros con muertos por día, con predictiva Binomial Negativa.
+8. **Intervalos de credibilidad** de colas iguales y HPD, y **teoría de la decisión** con cinco funciones de pérdida.
+9. **Verificación con JAGS** (MCMC) y un **modelo jerárquico** que corrige el sesgo de haber elegido la localidad más extrema.
+
+## Tecnologías
+
+![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white) ![RStudio](https://img.shields.io/badge/RStudio-75AADB?style=flat-square&logo=rstudioide&logoColor=white) ![R Markdown](https://img.shields.io/badge/R%20Markdown-276DC3?style=flat-square&logo=r&logoColor=white) ![JAGS](https://img.shields.io/badge/JAGS-4B6A88?style=flat-square) ![Shiny](https://img.shields.io/badge/Shiny-0071C5?style=flat-square)
+
+## Reproducción
+
+Requisitos:
+
+- R con los paquetes `readxl`, `dplyr`, `tidyr`, `ggplot2`, `rjags`, `coda` y `shiny`.
+- [JAGS](https://mcmc-jags.sourceforge.io) instalado en el sistema: `rjags` no funciona sin él.
+
+Pasos, en orden y desde la raíz del repositorio:
+
+```bash
+git clone https://github.com/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT.git
+cd Siniestros-Viales-Bogota-Bayesiano-PRI2IT
+```
+
+| Paso | Archivo | Qué produce |
+|---|---|---|
+| 1 | `scripts/00_importar.R` | Una tabla `.rds` por hoja del Excel, en `data/processed/` |
+| 2 | `scripts/01_eda.R` | `data/processed/siniestros_limpio.rds`, que usa la aplicación Shiny |
+| 3 | `scripts/02_eda_completo.R` | Las tablas de `outputs/tables/` y las figuras del análisis exploratorio en `outputs/figures/` |
+| 4 | `analysis/informe-letalidad-vial.Rmd` (Knit en RStudio) | El informe completo en HTML o PDF, y las figuras de JAGS en `outputs/figures/` |
+
+Leer el Excel tarda un par de minutos.
+
+> [!TIP]
+> Las simulaciones del informe usan `set.seed(2026)`, así que los resultados se reproducen exactamente.
+
+## Resultados
+
+- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera con Knit y todavía no está en el repositorio.
+- Tablas y figuras: [`outputs/`](outputs/).
+
+Aplicación Shiny de decisión por localidad (necesita haber corrido los pasos 1 y 2):
+
+```r
+shiny::runApp("app")
+```
+
+## Verificación
+
+- **Supuestos:** pruebas de rachas, homogeneidad, bondad de ajuste chi-cuadrado y sobredispersión antes de usar el modelo Binomial; bondad de ajuste e índice de dispersión antes del Poisson.
+- **Convergencia en JAGS:** $\hat{R}$ de Gelman-Rubin, tamaño efectivo de muestra y prueba de Geweke, con trazas, densidades y autocorrelación en `outputs/figures/jags_*.png`.
+- **Validación predictiva:** el modelo ajustado con 2018–2019 se compara con lo observado en 2020.
+- **Sensibilidad:** las conclusiones se recalculan con cuatro priors.
+
+## Limitaciones
+
+Estado: en desarrollo, 2026-2.
+
+- El informe final todavía no está tejido ni publicado en HTML.
+- `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*` son un análisis piloto anterior (prior de Bogotá 2015–2019 y Usme 2020); **no son los resultados del diseño final**, que están en el Rmd principal.
+- Este proyecto no tiene pruebas automatizadas de código; la verificación es estadística (sección anterior).
+
+## Estructura del proyecto
+
+```
+📦 Siniestros-Viales-Bogota-Bayesiano-PRI2IT
+ ┣ 📂 analysis/
+ ┃ ┗ 📓 informe-letalidad-vial.Rmd     # Informe completo: supuestos, modelos, decisión y JAGS
+ ┣ 📂 app/
+ ┃ ┗ 📜 app.R                          # Aplicación Shiny de decisión por localidad
+ ┣ 📂 data/                            # raw/ y processed/; no se versionan
+ ┣ 📂 outputs/
+ ┃ ┣ 📂 figures/                       # Figuras del análisis, de JAGS y de la presentación
+ ┃ ┗ 📂 tables/                        # 14 tablas CSV del análisis exploratorio
+ ┣ 📂 scripts/
+ ┃ ┣ 📜 00_importar.R                  # Lee el Excel y guarda cada hoja en data/processed/
+ ┃ ┣ 📜 01_eda.R                       # Limpia los siniestros para el análisis y la app
+ ┃ ┣ 📜 02_eda_completo.R              # Análisis exploratorio: tablas y figuras
+ ┃ ┣ 📜 03_beta_binomial_usme.R        # Piloto anterior; no es el diseño final
+ ┃ ┗ 📜 04_figuras_presentacion.R      # Figuras de la presentación
+ ┣ ⚙️ .gitignore                       # Excluye data/ y archivos de sesión de R
+ ┣ 📄 LICENSE                          # Licencia MIT
+ ┗ 📄 README.md                        # Este archivo
+```
+
+## Autores
 
 JUAN DANIEL TRIANA MANJARRÉS  
-- MARÍA PAULA BONILLA MARTÍNEZ → [maria.bmartinez@mail.escuelaing.edu.co](mailto:maria.bmartinez@mail.escuelaing.edu.co)  
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
+* MARÍA PAULA BONILLA MARTÍNEZ → [maria.bmartinez@mail.escuelaing.edu.co](mailto:maria.bmartinez@mail.escuelaing.edu.co)
+* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)
 
-Proyecto Integrador 2 – Aprendizaje Estadístico 3  
+Proyecto Integrador 2 – Aprendizaje Estadístico 3 (PRI2IT)  
 Coordinación de Ingeniería Estadística  
 Programa de Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
 
----
+## Licencia
 
-## 🧠 Índice
-
-- 📌 [Nombre del Proyecto](#-letalidad-vial-por-localidad-en-bogotá)
-- 👥 [Autores](#-autores)
-- 🚀 [Características](#-características)
-- ⚙️ [Tecnologías](#️-tecnologías)
-- 📦 [Instalación y Requisitos](#-instalación-y-requisitos)
-- ▶️ [Uso](#️-uso)
-- 🧪 [Pruebas](#-pruebas)
-- 📁 [Estructura del Proyecto](#-estructura-del-proyecto)
-- 📌 [TODOs / Funcionalidades Futuras](#-todos--funcionalidades-futuras)
-- 📊 [Estadísticas del Repositorio](#-estadísticas-del-repositorio)
-- 📄 [Licencia](#-licencia)
-
----
-
-## 🚀 Características
-
-- ✅ Modelos Beta-Binomial por localidad y Gamma-Poisson, con prior histórica, sensibilidad y validación predictiva.
-- ✅ Efecto de la cuarentena de 2020 sobre la proporción de siniestros con muertos.
-- ✅ Intervalos HPD, funciones de pérdida, ROPE y factor de Bayes.
-- ✅ Verificación en JAGS con diagnósticos de convergencia y extensión jerárquica.
-- ✅ Aplicación Shiny local de decisión por localidad.
-
-### Hallazgos principales
-
-- Proporción de siniestros con muertos: 1,53 % en Bogotá. No es constante entre años ni entre localidades.
-- Usme (3,2 %), Ciudad Bolívar (2,6 %) y Rafael Uribe Uribe (2,3 %) están claramente por encima de Bogotá (1,40 % en 2018-2020); Kennedy es compatible con la ciudad.
-- En la cuarentena de 2020 hubo menos siniestros pero más mortales (1,89 % frente a 1,40 %).
-- Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
-
----
-
-## ⚙️ Tecnologías
-
-- Lenguaje(s): `R`
-- Herramientas: `RStudio`, `R Markdown`, `JAGS`, `Shiny`
-- Dependencias: `readxl`, `dplyr`, `tidyr`, `ggplot2`, `rjags`, `coda`
-
----
-
-## 📦 Instalación y Requisitos
-
-### Clonar el repositorio
-```bash
-git clone https://github.com/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT.git
-```
-
-### Requisitos
-
-* R con los paquetes `readxl`, `dplyr`, `tidyr`, `ggplot2`, `rjags` y `coda`
-* **JAGS** instalado en el sistema ([mcmc-jags.sourceforge.io](https://mcmc-jags.sourceforge.io)); `rjags` no funciona sin él
-
-### Instalación
-
-1. Descargar el conjunto de datos «Siniestros Viales Consolidados Bogotá D.C.» (Secretaría Distrital de Movilidad, CC BY 4.0) desde [datosabiertos.bogota.gov.co](https://datosabiertos.bogota.gov.co/dataset/siniestros-viales-consolidados-bogota-d-c). Cobertura real: **2015-01-01 a 2020-12-31** (196.152 siniestros; 422.416 actores viales).
-2. Guardar el xlsx en `data/raw/siniestros_viales_consolidados_bogota_dc.xlsx` (no se versiona por su tamaño, ~49 MB).
-
----
-
-## ▶️ Uso
-
-Abrir `analysis/informe-letalidad-vial.Rmd` en RStudio y ejecutar o hacer Knit. Leer el xlsx tarda un par de minutos.
-
-- `analysis/informe-letalidad-vial.Rmd`: análisis completo y reproducible (supuestos, prior histórica, Beta-Binomial por localidad, cuarentena de 2020, sensibilidad, validación predictiva, Gamma-Poisson, intervalos HPD, funciones de pérdida, ROPE y factor de Bayes, JAGS y extensión jerárquica).
-- `app/app.R`: aplicación Shiny local de decisión por localidad.
-- `scripts/00_importar.R`, `scripts/01_eda.R` y `scripts/02_eda_completo.R`: EDA exploratorio inicial.
-- `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*`: análisis piloto anterior (prior Bogotá 2015–2019 y Usme 2020).
-- `scripts/04_figuras_presentacion.R`: genera figuras para Canva con el periodo y prior del diseño final.
-
-> [!NOTE]
-> Los scripts `03_*` y las salidas `10_usme_*` **no son los resultados del diseño final**; el análisis vigente está en el Rmd principal.
-
----
-
-## 🧪 Pruebas
-
-Este proyecto no incluye pruebas automatizadas. La verificación del modelo se hace con los diagnósticos de convergencia de JAGS dentro del Rmd principal.
-
----
-
-## 📁 Estructura del Proyecto
-
-```bash
-📦 Siniestros-Viales-Bogota-Bayesiano-PRI2IT
- ┣ 📂 analysis/
- ┃ ┗ 📜 informe-letalidad-vial.Rmd             # Informe principal
- ┣ 📂 app/
- ┃ ┗ 📜 app.R                                   # Aplicación Shiny local
- ┣ 📂 data/                                     # raw/ y processed/ (no se versionan)
- ┣ 📂 outputs/
- ┃ ┣ 📂 figures/                                # Figuras del análisis y de la presentación
- ┃ ┗ 📂 tables/                                 # Tablas CSV del análisis
- ┣ 📂 scripts/
- ┃ ┣ 📜 00_importar.R
- ┃ ┣ 📜 01_eda.R
- ┃ ┣ 📜 02_eda_completo.R
- ┃ ┣ 📜 03_beta_binomial_usme.R
- ┃ ┗ 📜 04_figuras_presentacion.R
- ┣ 📜 .gitignore
- ┣ 📜 LICENSE
- ┗ 📜 README.md
-```
-
----
-
-## 📌 TODOs / Funcionalidades Futuras
-
-* [ ] Tejer el informe final con `analysis/informe-letalidad-vial.Rmd`
-
----
-
-## 📊 Estadísticas del Repositorio
-
-![Lenguaje principal](https://img.shields.io/github/languages/top/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square)
-![Tamaño del repositorio](https://img.shields.io/github/repo-size/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square)
-![Stars](https://img.shields.io/github/stars/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square)
-![Forks](https://img.shields.io/github/forks/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square)
-![Issues abiertas](https://img.shields.io/github/issues/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square)
-
----
-
-## 📄 Licencia
-
-Este proyecto está licenciado bajo propósitos académicos y educativos. Puedes consultar el archivo [LICENSE](./LICENSE) para más información.
-
----
+El código se distribuye bajo la licencia MIT. Ver [LICENSE](LICENSE). Los datos conservan la licencia de su fuente (CC BY 4.0).
