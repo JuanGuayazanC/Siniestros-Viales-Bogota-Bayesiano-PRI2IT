@@ -8,6 +8,17 @@ Estimación bayesiana de la probabilidad de siniestro vial con muertos por local
 
 ¿Qué probabilidad tiene un siniestro vial de dejar al menos un muerto en cada localidad de Bogotá entre 2018 y 2020, y qué localidades están por encima del resto de la ciudad? Responderla ayuda a decidir dónde intervenir primero. El proyecto también pregunta si la cuarentena de 2020 cambió esa probabilidad y qué tanto dependen las conclusiones de la información previa (la prior) que se use.
 
+## Hipótesis
+
+Qué se esperaba y con qué magnitud, antes de ver los resultados. No son pruebas de hipótesis: el informe las contrasta con los resultados.
+
+| | Hipótesis | Magnitud esperada |
+|---|---|---|
+| **H1** | La probabilidad de siniestro con muertos en **Usme** supera a la del resto de la ciudad. | Al menos **1 punto porcentual** más, con probabilidad posterior mayor a 0,95. |
+| **H2** | En la **cuarentena** de 2020 los siniestros fueron más mortales que en periodo normal. | Razón de probabilidades de al menos **1,25**, con probabilidad posterior mayor a 0,95. |
+| **H3** | La conclusión sobre Usme **no depende de la prior** elegida. | $P(p>p_0\mid\text{datos}) > 0{,}99$ con las cuatro priors. |
+| **H4** | Un modelo ajustado con 2018–2019 **predice** los siniestros con muertos de 2020 sin cuarentena. | El valor observado cae dentro del intervalo predictivo del 95 % en Bogotá, Usme y Kennedy. |
+
 ## Hallazgos principales
 
 - La proporción de siniestros con muertos en Bogotá es 1,53 %, y no es constante ni entre años ni entre localidades.
