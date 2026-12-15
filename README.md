@@ -17,9 +17,9 @@ Estimación bayesiana de la probabilidad de siniestro vial con muertos por local
 
 ## Resultados
 
-- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 y todavía no está en el repositorio.
+- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 de [Reproducción](#reproducción) y todavía no está en el repositorio.
 - Tablas y figuras: [`outputs/`](outputs/).
-- Aplicación Shiny de decisión por localidad: paso 5.
+- Aplicación Shiny de decisión por localidad: paso 5 de [Reproducción](#reproducción).
 
 ## Datos
 
