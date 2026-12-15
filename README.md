@@ -26,6 +26,10 @@ Qué se esperaba y con qué magnitud, antes de ver los resultados. No son prueba
 - En la cuarentena de 2020 hubo menos siniestros, pero más mortales: 1,89 % frente a 1,40 %.
 - Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
 
+![Gráfico de puntos con intervalos de confianza del 95 % de la proporción de siniestros con muertos en cada localidad: Usme, cerca del 3,2 %, y Ciudad Bolívar quedan más a la derecha, lejos de la línea roja de Bogotá, cerca del 1,5 %; Chapinero, Usaquén y Teusaquillo quedan por debajo](outputs/figures/06_localidad_forest.png)
+
+Proporción observada de siniestros con muertos por localidad, 2015–2020, con intervalo exacto de Clopper-Pearson del 95 %; la línea roja es Bogotá. Es descriptiva: las estimaciones bayesianas están en el informe.
+
 ## Resultados
 
 - Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 de [Reproducción](#reproducción) y todavía no está en el repositorio.
