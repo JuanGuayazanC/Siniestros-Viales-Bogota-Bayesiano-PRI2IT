@@ -51,40 +51,70 @@ $$
 
 ## Reproducción
 
-Requisitos:
+### 1. Software externo
 
-- R con los paquetes `readxl`, `dplyr`, `tidyr`, `ggplot2`, `rjags`, `coda` y `shiny`.
-- [JAGS](https://mcmc-jags.sourceforge.io) instalado en el sistema: `rjags` no funciona sin él.
+`rjags` necesita [JAGS](https://mcmc-jags.sourceforge.io) instalado en el sistema:
 
-Pasos, en orden y desde la raíz del repositorio:
+| Sistema | Cómo instalar JAGS |
+|---|---|
+| Windows | Instalador de [mcmc-jags.sourceforge.io](https://mcmc-jags.sourceforge.io) |
+| macOS | `brew install jags` |
+| Linux | `sudo apt install jags` |
+
+### 2. Paquetes
 
 ```bash
 git clone https://github.com/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT.git
 cd Siniestros-Viales-Bogota-Bayesiano-PRI2IT
 ```
 
+```r
+install.packages(c("readxl", "dplyr", "tidyr", "ggplot2", "rjags", "coda", "shiny", "rmarkdown"))
+```
+
+### 3. Ejecución
+
+> [!IMPORTANT]
+> Todos los comandos se corren desde la raíz del repositorio, después de guardar el Excel en `data/raw/` (ver [Datos](#datos)). Leer el Excel tarda un par de minutos.
+
 | Paso | Archivo | Qué produce |
 |---|---|---|
 | 1 | `scripts/00_importar.R` | Una tabla `.rds` por hoja del Excel, en `data/processed/` |
 | 2 | `scripts/01_eda.R` | `data/processed/siniestros_limpio.rds`, que usa la aplicación Shiny |
-| 3 | `scripts/02_eda_completo.R` | Las tablas de `outputs/tables/` y las figuras del análisis exploratorio en `outputs/figures/` |
-| 4 | `analysis/informe-letalidad-vial.Rmd` (Knit en RStudio) | El informe completo en HTML o PDF, y las figuras de JAGS en `outputs/figures/` |
+| 3 | `scripts/02_eda_completo.R` | 13 tablas (`01_` a `09_`) en `outputs/tables/` y 10 figuras (`02_` a `08_`) en `outputs/figures/` |
 
-Leer el Excel tarda un par de minutos.
+```bash
+Rscript scripts/00_importar.R
+Rscript scripts/01_eda.R
+Rscript scripts/02_eda_completo.R
+```
+
+### 4. Informe
+
+```bash
+Rscript -e "rmarkdown::render('analysis/informe-letalidad-vial.Rmd', output_format = 'html_document')"
+```
+
+El informe también se puede generar en PDF con `output_format = 'pdf_document'`; para eso hace falta LaTeX, que se instala una vez con `tinytex::install_tinytex()`.
+
+### 5. Aplicación
+
+```bash
+Rscript -e "shiny::runApp('app', launch.browser = TRUE)"
+```
+
+### 6. Resultado esperado
+
+Al terminar debe haber 13 tablas en `outputs/tables/`, las figuras del análisis exploratorio y de JAGS (`jags_*.png`) en `outputs/figures/`, y el informe en `analysis/informe-letalidad-vial.html`.
 
 > [!TIP]
 > Las simulaciones del informe usan `set.seed(2026)`, así que los resultados se reproducen exactamente.
 
 ## Resultados
 
-- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera con Knit y todavía no está en el repositorio.
+- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 y todavía no está en el repositorio.
 - Tablas y figuras: [`outputs/`](outputs/).
-
-Aplicación Shiny de decisión por localidad (necesita haber corrido los pasos 1 y 2):
-
-```r
-shiny::runApp("app")
-```
+- Aplicación Shiny de decisión por localidad: paso 5.
 
 ## Verificación
 
@@ -112,7 +142,7 @@ Estado: en desarrollo, 2026-2.
  ┣ 📂 data/                            # raw/ y processed/; no se versionan
  ┣ 📂 outputs/
  ┃ ┣ 📂 figures/                       # Figuras del análisis, de JAGS y de la presentación
- ┃ ┗ 📂 tables/                        # 14 tablas CSV del análisis exploratorio
+ ┃ ┗ 📂 tables/                        # 13 tablas del análisis exploratorio y 1 del piloto
  ┣ 📂 scripts/
  ┃ ┣ 📜 00_importar.R                  # Lee el Excel y guarda cada hoja en data/processed/
  ┃ ┣ 📜 01_eda.R                       # Limpia los siniestros para el análisis y la app
