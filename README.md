@@ -15,6 +15,12 @@ Estimación bayesiana de la probabilidad de siniestro vial con muertos por local
 - En la cuarentena de 2020 hubo menos siniestros, pero más mortales: 1,89 % frente a 1,40 %.
 - Usme se eligió por tener la mayor proporción observada; el modelo jerárquico corrige ese sesgo de selección y mantiene la conclusión.
 
+## Resultados
+
+- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 y todavía no está en el repositorio.
+- Tablas y figuras: [`outputs/`](outputs/).
+- Aplicación Shiny de decisión por localidad: paso 5.
+
 ## Datos
 
 | | |
@@ -45,9 +51,47 @@ $$
 8. **Intervalos de credibilidad** de colas iguales y HPD, y **teoría de la decisión** con cinco funciones de pérdida.
 9. **Verificación con JAGS** (MCMC) y un **modelo jerárquico** que corrige el sesgo de haber elegido la localidad más extrema.
 
+## Verificación
+
+- **Supuestos:** pruebas de rachas, homogeneidad, bondad de ajuste chi-cuadrado y sobredispersión antes de usar el modelo Binomial; bondad de ajuste e índice de dispersión antes del Poisson.
+- **Convergencia en JAGS:** $\hat{R}$ de Gelman-Rubin, tamaño efectivo de muestra y prueba de Geweke, con trazas, densidades y autocorrelación en `outputs/figures/jags_*.png`.
+- **Validación predictiva:** el modelo ajustado con 2018–2019 se compara con lo observado en 2020.
+- **Sensibilidad:** las conclusiones se recalculan con cuatro priors.
+
+## Limitaciones
+
+Estado: en desarrollo, 2026-2.
+
+- El informe final todavía no está tejido ni publicado en HTML.
+- `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*` son un análisis piloto anterior (prior de Bogotá 2015–2019 y Usme 2020); **no son los resultados del diseño final**, que están en el Rmd principal.
+- Este proyecto no tiene pruebas automatizadas de código; la verificación es estadística (sección anterior).
+
 ## Tecnologías
 
 ![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white) ![RStudio](https://img.shields.io/badge/RStudio-75AADB?style=flat-square&logo=rstudioide&logoColor=white) ![R Markdown](https://img.shields.io/badge/R%20Markdown-276DC3?style=flat-square&logo=r&logoColor=white) ![JAGS](https://img.shields.io/badge/JAGS-4B6A88?style=flat-square) ![Shiny](https://img.shields.io/badge/Shiny-0071C5?style=flat-square)
+
+## Estructura del proyecto
+
+```
+📦 Siniestros-Viales-Bogota-Bayesiano-PRI2IT
+ ┣ 📂 analysis/
+ ┃ ┗ 📓 informe-letalidad-vial.Rmd     # Informe completo: supuestos, modelos, decisión y JAGS
+ ┣ 📂 app/
+ ┃ ┗ 📜 app.R                          # Aplicación Shiny de decisión por localidad
+ ┣ 📂 data/                            # raw/ y processed/; no se versionan
+ ┣ 📂 outputs/
+ ┃ ┣ 📂 figures/                       # Figuras del análisis, de JAGS y de la presentación
+ ┃ ┗ 📂 tables/                        # 13 tablas del análisis exploratorio y 1 del piloto
+ ┣ 📂 scripts/
+ ┃ ┣ 📜 00_importar.R                  # Lee el Excel y guarda cada hoja en data/processed/
+ ┃ ┣ 📜 01_eda.R                       # Limpia los siniestros para el análisis y la app
+ ┃ ┣ 📜 02_eda_completo.R              # Análisis exploratorio: tablas y figuras
+ ┃ ┣ 📜 03_beta_binomial_usme.R        # Piloto anterior; no es el diseño final
+ ┃ ┗ 📜 04_figuras_presentacion.R      # Figuras de la presentación
+ ┣ ⚙️ .gitignore                       # Excluye data/ y archivos de sesión de R
+ ┣ 📄 LICENSE                          # Licencia MIT
+ ┗ 📄 README.md                        # Este archivo
+```
 
 ## Reproducción
 
@@ -109,50 +153,6 @@ Al terminar debe haber 13 tablas en `outputs/tables/`, las figuras del análisis
 
 > [!TIP]
 > Las simulaciones del informe usan `set.seed(2026)`, así que los resultados se reproducen exactamente.
-
-## Resultados
-
-- Informe: [`analysis/informe-letalidad-vial.Rmd`](analysis/informe-letalidad-vial.Rmd); el HTML se genera en el paso 4 y todavía no está en el repositorio.
-- Tablas y figuras: [`outputs/`](outputs/).
-- Aplicación Shiny de decisión por localidad: paso 5.
-
-## Verificación
-
-- **Supuestos:** pruebas de rachas, homogeneidad, bondad de ajuste chi-cuadrado y sobredispersión antes de usar el modelo Binomial; bondad de ajuste e índice de dispersión antes del Poisson.
-- **Convergencia en JAGS:** $\hat{R}$ de Gelman-Rubin, tamaño efectivo de muestra y prueba de Geweke, con trazas, densidades y autocorrelación en `outputs/figures/jags_*.png`.
-- **Validación predictiva:** el modelo ajustado con 2018–2019 se compara con lo observado en 2020.
-- **Sensibilidad:** las conclusiones se recalculan con cuatro priors.
-
-## Limitaciones
-
-Estado: en desarrollo, 2026-2.
-
-- El informe final todavía no está tejido ni publicado en HTML.
-- `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*` son un análisis piloto anterior (prior de Bogotá 2015–2019 y Usme 2020); **no son los resultados del diseño final**, que están en el Rmd principal.
-- Este proyecto no tiene pruebas automatizadas de código; la verificación es estadística (sección anterior).
-
-## Estructura del proyecto
-
-```
-📦 Siniestros-Viales-Bogota-Bayesiano-PRI2IT
- ┣ 📂 analysis/
- ┃ ┗ 📓 informe-letalidad-vial.Rmd     # Informe completo: supuestos, modelos, decisión y JAGS
- ┣ 📂 app/
- ┃ ┗ 📜 app.R                          # Aplicación Shiny de decisión por localidad
- ┣ 📂 data/                            # raw/ y processed/; no se versionan
- ┣ 📂 outputs/
- ┃ ┣ 📂 figures/                       # Figuras del análisis, de JAGS y de la presentación
- ┃ ┗ 📂 tables/                        # 13 tablas del análisis exploratorio y 1 del piloto
- ┣ 📂 scripts/
- ┃ ┣ 📜 00_importar.R                  # Lee el Excel y guarda cada hoja en data/processed/
- ┃ ┣ 📜 01_eda.R                       # Limpia los siniestros para el análisis y la app
- ┃ ┣ 📜 02_eda_completo.R              # Análisis exploratorio: tablas y figuras
- ┃ ┣ 📜 03_beta_binomial_usme.R        # Piloto anterior; no es el diseño final
- ┃ ┗ 📜 04_figuras_presentacion.R      # Figuras de la presentación
- ┣ ⚙️ .gitignore                       # Excluye data/ y archivos de sesión de R
- ┣ 📄 LICENSE                          # Licencia MIT
- ┗ 📄 README.md                        # Este archivo
-```
 
 ## Autores
 
