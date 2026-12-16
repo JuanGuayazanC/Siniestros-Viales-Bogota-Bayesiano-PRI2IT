@@ -175,11 +175,11 @@ Al terminar debe haber 13 tablas en `outputs/tables/`, las figuras del análisis
 ## Autores
 
 JUAN DANIEL TRIANA MANJARRÉS  
-* MARÍA PAULA BONILLA MARTÍNEZ → [maria.bmartinez@mail.escuelaing.edu.co](mailto:maria.bmartinez@mail.escuelaing.edu.co)
-* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)
+* MARÍA PAULA BONILLA MARTÍNEZ
+* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)
 
 Proyecto Integrador 2 – Aprendizaje Estadístico 3 (PRI2IT)  
-Coordinación de Ingeniería Estadística (IEST)  
+Coordinación Ingeniería Estadística (IEST)  
 Programa de Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
