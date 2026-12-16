@@ -36,6 +36,12 @@ Proporción observada de siniestros con muertos por localidad, 2015–2020, con 
 - Tablas y figuras: [`outputs/`](outputs/).
 - Aplicación Shiny de decisión por localidad: paso 5 de [Reproducción](#reproducción).
 
+## Material del proyecto
+
+| Material | Enlace | Fecha |
+|---|---|---|
+| Presentación del proyecto (19 diapositivas) | [Canva](https://canva.link/xynxhmjw4h1e2em) | 2026-12-08 |
+
 ## Datos
 
 | | |
