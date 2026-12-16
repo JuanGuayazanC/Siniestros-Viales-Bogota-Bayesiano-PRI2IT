@@ -38,9 +38,9 @@ Proporción observada de siniestros con muertos por localidad, 2015–2020, con 
 
 ## Material del proyecto
 
-| Material | Enlace | Fecha |
+| Material | Enlace | Entrega |
 |---|---|---|
-| Presentación del proyecto (19 diapositivas) | [Canva](https://canva.link/xynxhmjw4h1e2em) | 2026-12-08 |
+| Presentación (19 diapositivas) | [Canva](https://canva.link/xynxhmjw4h1e2em) | Sustentación final |
 
 ## Datos
 
