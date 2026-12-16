@@ -184,6 +184,10 @@ Programa de Ingeniería Estadística
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
 
+## Estadísticas del repositorio
+
+![Tamaño del código](https://img.shields.io/github/languages/code-size/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square&label=tama%C3%B1o%20del%20c%C3%B3digo)
+
 ## Licencia
 
 El código se distribuye bajo la licencia MIT. Ver [LICENSE](LICENSE). Los datos conservan la licencia de su fuente (CC BY 4.0).
