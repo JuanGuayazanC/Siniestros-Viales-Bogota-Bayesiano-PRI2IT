@@ -80,8 +80,6 @@ $$
 
 ## Limitaciones
 
-Estado: en desarrollo, 2026-2.
-
 - El informe final todavía no está tejido ni publicado en HTML.
 - `scripts/03_beta_binomial_usme.R` y las salidas `10_usme_*` son un análisis piloto anterior (prior de Bogotá 2015–2019 y Usme 2020); **no son los resultados del diseño final**, que están en el Rmd principal.
 - Este proyecto no tiene pruebas automatizadas de código; la verificación es estadística (sección anterior).
