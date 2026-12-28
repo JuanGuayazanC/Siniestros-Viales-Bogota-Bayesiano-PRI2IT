@@ -175,18 +175,13 @@ Al terminar debe haber 13 tablas en `outputs/tables/`, las figuras del análisis
 ## Autores
 
 JUAN DANIEL TRIANA MANJARRÉS  
-* MARÍA PAULA BONILLA MARTÍNEZ
-* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)
+* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)  
+* MARÍA PAULA BONILLA MARTÍNEZ  
 
 Proyecto Integrador 2 – Aprendizaje Estadístico 3 (PRI2IT)  
-Coordinación Ingeniería Estadística (IEST)  
-Programa de Ingeniería Estadística  
-Escuela Colombiana de Ingeniería Julio Garavito  
-2026-2  
-
-## Estadísticas del repositorio
-
-![Tamaño del código](https://img.shields.io/github/languages/code-size/JuanGuayazanC/Siniestros-Viales-Bogota-Bayesiano-PRI2IT?style=flat-square&label=tama%C3%B1o%20del%20c%C3%B3digo)
+**Unidad académica:** Coordinación de Ingeniería Estadística (IEST)  
+**Programa:** Ingeniería Estadística  
+**Universidad:** Escuela Colombiana de Ingeniería Julio Garavito
 
 ## Licencia
 
